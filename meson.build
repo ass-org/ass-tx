@@ -27,6 +27,7 @@ tx_ui_exe = executable(
   include_directories: tx_inc,
   c_args: ['-D_GNU_SOURCE'],
   dependencies: [sdl3_dep],
+  build_rpath: '$ORIGIN',
   install: true,
 )
 

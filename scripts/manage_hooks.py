@@ -2,12 +2,15 @@
 from pathlib import Path
 
 from manage_lib.build_helpers import (
+    build_output_dir,
     configure_native_project,
     copy_file_to,
+    doctor_native_project,
     find_built_artifact,
     get_project_install_dir,
     install_distro_project,
     make_native_project,
+    stage_sdl_runtime,
 )
 from manage_lib.utils import run_cmd
 
@@ -28,12 +31,17 @@ TARGETS = [
 ]
 
 
+def do_doctor(context, proj, proj_dir: Path) -> None:
+    doctor_native_project(context, proj)
+
+
 def do_configure(context, proj, proj_dir: Path) -> None:
     configure_native_project(context, proj, proj_dir, TARGETS)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:
     make_native_project(context, proj, proj_dir)
+    stage_sdl_runtime(context, build_output_dir(context, proj_dir))
 
 
 def do_test(context, proj, proj_dir: Path) -> None:
@@ -55,3 +63,4 @@ def do_install(context, proj, proj_dir: Path) -> None:
     for name in ("ass-tx", "ass-tx-ui"):
         bin_src = find_built_artifact(context, proj_dir, name, kind="exe")
         copy_file_to(bin_src, inst_dir)
+    stage_sdl_runtime(context, inst_dir)

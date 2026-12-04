@@ -1,34 +1,36 @@
-# NOTE: Meson is used exclusively for Linux builds.
-# Windows builds use MSBuild / Visual Studio (build-win/ass.sln).
-# macOS builds use native Xcode project (build-mac/ass.xcodeproj).
+# ASS TX - Meson Linux build
 project(
-  'ass',
+  'ass-tx',
   ['c', 'cpp'],
-  version: run_command('scripts/get_version.sh', check: true).stdout().strip(),
+  version: files('VERSION'),
   default_options: ['c_std=gnu11', 'cpp_std=c++17', 'warning_level=2'],
 )
 
 if host_machine.system() != 'linux'
-  error('Meson build is supported exclusively on Linux. For macOS, use native Xcode (build-mac/ass.xcodeproj). For Windows, use MSBuild (build-win/ass.sln).')
+  error('Meson build is supported exclusively on Linux.')
 endif
 
-
-cc = meson.get_compiler('c')
 sdl3_dep = dependency('sdl3', required: true)
+tx_inc = include_directories('meta', '../ass-sdk/include')
 
-project_inc = include_directories('app_metadata')
-
-dev_args = []
-if get_option('debug')
-  dev_args += ['-DASS_DEV_BUILD=1']
-endif
-
-executable(
-  'ass',
-  [
-    'src/app/main.c',
-  ],
-  include_directories: project_inc,
-  c_args: ['-D_GNU_SOURCE'] + dev_args,
-  dependencies: [sdl3_dep],
+tx_exe = executable(
+  'ass-tx',
+  ['src/tx/main.c'],
+  include_directories: tx_inc,
+  c_args: ['-D_GNU_SOURCE'],
+  install: true,
 )
+
+tx_ui_exe = executable(
+  'ass-tx-ui',
+  ['src/tx_ui/main.c'],
+  include_directories: tx_inc,
+  c_args: ['-D_GNU_SOURCE'],
+  dependencies: [sdl3_dep],
+  install: true,
+)
+
+test('tx_version', tx_exe, args: ['--version'])
+test('tx_self_test', tx_exe, args: ['--self-test'])
+test('tx_ui_version', tx_ui_exe, args: ['--version'])
+test('tx_ui_self_test', tx_ui_exe, args: ['--self-test'])

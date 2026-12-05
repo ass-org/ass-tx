@@ -1,6 +1,11 @@
 # ASS TX - manage.py per-project hooks
 from pathlib import Path
 
+from manage_lib.ass_runtime import (
+    prepare_ass_targets,
+    stage_ffmpeg_runtime,
+    stage_sdl_runtime,
+)
 from manage_lib.build_helpers import (
     build_output_dir,
     configure_native_project,
@@ -10,8 +15,6 @@ from manage_lib.build_helpers import (
     get_project_install_dir,
     install_distro_project,
     make_native_project,
-    stage_ffmpeg_runtime,
-    stage_sdl_runtime,
 )
 from manage_lib.utils import run_cmd
 
@@ -21,6 +24,7 @@ TARGETS = [
         "kind": "exe",
         "sources": ["src/tx/main.c"],
         "include_dirs": ["meta", "../ass-sdk/include"],
+        "frameworks": ["SDL3"],
     },
     {
         "name": "ass-tx-ui",
@@ -37,7 +41,7 @@ def do_doctor(context, proj, proj_dir: Path) -> None:
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
-    configure_native_project(context, proj, proj_dir, TARGETS)
+    configure_native_project(context, proj, proj_dir, TARGETS, target_enricher=prepare_ass_targets)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:

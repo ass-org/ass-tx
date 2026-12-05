@@ -52,13 +52,9 @@ jobs:
           if [ "${{ inputs.from_source }}" = "true" ]; then EXTRA_ARGS="--from-source"; fi
           python3 ./manage.py setup "$PROJECT" --profile=ci $EXTRA_ARGS
 
-      - name: configure
+      - name: build
         working-directory: ass
-        run: python3 ./manage.py configure "$PROJECT" --profile=ci
-
-      - name: make
-        working-directory: ass
-        run: python3 ./manage.py make "$PROJECT" --profile=ci
+        run: python3 ./manage.py build "$PROJECT" --profile=ci
 
       - name: test
         working-directory: ass

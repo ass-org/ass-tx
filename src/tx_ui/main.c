@@ -27,7 +27,12 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
 
     if (without_gpu || self_test) {
         if (self_test) {
-            printf("ass-tx-ui self-test OK (%s)\n", ASS_VERSION_STRING);
+            int sdl_ver = SDL_GetVersion();
+            printf("ass-tx-ui self-test OK (%s, SDL %d.%d.%d)\n",
+                   ASS_VERSION_STRING,
+                   SDL_VERSIONNUM_MAJOR(sdl_ver),
+                   SDL_VERSIONNUM_MINOR(sdl_ver),
+                   SDL_VERSIONNUM_MICRO(sdl_ver));
         }
         *appstate = NULL;
         return SDL_APP_SUCCESS;

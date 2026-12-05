@@ -43,30 +43,30 @@ jobs:
 
       - name: doctor
         working-directory: ass
-        run: python3 ./manage.py doctor "$PROJECT" --profile=ci
+        run: python3 ./manage.py doctor "$PROJECT" --dist=portable
 
       - name: setup
         working-directory: ass
         run: |
           EXTRA_ARGS=""
           if [ "${{ inputs.from_source }}" = "true" ]; then EXTRA_ARGS="--from-source"; fi
-          python3 ./manage.py setup "$PROJECT" --profile=ci $EXTRA_ARGS
+          python3 ./manage.py setup "$PROJECT" --dist=portable $EXTRA_ARGS
 
       - name: build
         working-directory: ass
-        run: python3 ./manage.py build "$PROJECT" --profile=ci
+        run: python3 ./manage.py build "$PROJECT" --dist=portable
 
       - name: test
         working-directory: ass
-        run: python3 ./manage.py test "$PROJECT" --profile=ci --without-gpu
+        run: python3 ./manage.py test "$PROJECT" --dist=portable --without-gpu
 
       - name: install
         working-directory: ass
-        run: python3 ./manage.py install "$PROJECT" --profile=ci
+        run: python3 ./manage.py install "$PROJECT" --dist=portable
 
       - name: bundle
         working-directory: ass
-        run: python3 ./manage.py bundle "$PROJECT" --profile=ci | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+        run: python3 ./manage.py bundle "$PROJECT" --dist=portable | grep "^ARTIFACT=" >> "$GITHUB_ENV"
 
       - name: upload artifact
         uses: actions/upload-artifact@v7

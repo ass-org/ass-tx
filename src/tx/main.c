@@ -27,19 +27,26 @@ typedef unsigned (*av_version_fn)(void);
 static bool probe_ffmpeg_lib(const char* base_dir, const char* const* candidates, const char* sym_name, unsigned* out_ver)
 {
     char path[1024];
+    char first_err[512] = {0};
     SDL_SharedObject* obj = NULL;
 
     for (size_t i = 0; candidates[i] != NULL && obj == NULL; i++) {
         if (base_dir && base_dir[0]) {
             SDL_snprintf(path, sizeof(path), "%s%s", base_dir, candidates[i]);
             obj = SDL_LoadObject(path);
+            if (!obj && !first_err[0]) {
+                SDL_strlcpy(first_err, SDL_GetError(), sizeof(first_err));
+            }
         }
         if (!obj) {
             obj = SDL_LoadObject(candidates[i]);
+            if (!obj && !first_err[0]) {
+                SDL_strlcpy(first_err, SDL_GetError(), sizeof(first_err));
+            }
         }
     }
     if (!obj) {
-        fprintf(stderr, "[ass-tx] Failed to load %s (%s)\n", candidates[0], SDL_GetError());
+        fprintf(stderr, "[ass-tx] Failed to load %s (%s)\n", candidates[0], first_err[0] ? first_err : SDL_GetError());
         return false;
     }
 

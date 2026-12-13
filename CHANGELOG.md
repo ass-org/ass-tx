@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## v0.5.4
+
+- feat(build): follow `ass/scripts/manage_lib` file tree
+- Add .clang-format
+
+## v0.5.3
+
+- fix(build): follow prebuilts/prebuilt installs/install rename
+- Add missing license headers
+- feat(build): rework ./manage.py command-line interface
+
+## v0.5.2
+
+- fix(build,linux): ffmpeg depends on system libva2 libva-drm2
+- feat(build): configure+make is now "build", prepare for remaining real-app needs
+
+## v0.5.1
+
+- fix(build): use softprops/action-gh-release@v3 instead of gh
+- feat(build): add ffmpeg dep on ass-tx
+- fix(build): handle all include dir scenarii
+- fix(build): for same various reasons as other projects
+- fix(build): prevent upload-artifact to nest zips and keep gh release happy
+- fix(build): prevent upload-artifact to nest zips and keep gh release happy
+- feat(build) Minimal import to get build-system running
+
 ## v0.5.0
 
 First compilable thing, mostly advancd Hello World.

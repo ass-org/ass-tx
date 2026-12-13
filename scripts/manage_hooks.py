@@ -16,12 +16,12 @@
 
 from pathlib import Path
 
-from manage_lib.ass_runtime import (
+from manage_lib.ass.ass_runtime import (
     prepare_ass_targets,
     stage_ffmpeg_runtime,
     stage_sdl_runtime,
 )
-from manage_lib.build_helpers import (
+from manage_lib.builders.build_helpers import (
     build_output_dir,
     configure_native_project,
     copy_file_to,
@@ -31,7 +31,7 @@ from manage_lib.build_helpers import (
     install_distro_project,
     make_native_project,
 )
-from manage_lib.utils import run_cmd
+from manage_lib.core.utils import run_cmd
 
 TARGETS = [
     {

@@ -21,7 +21,7 @@
 #include <SDL3/SDL_main.h>
 #include <stdio.h>
 #include <string.h>
-#include "ass_sdk.h"
+#include "ass/ass_sdk.h"
 #include "version.h"
 
 SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])

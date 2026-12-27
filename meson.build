@@ -14,6 +14,8 @@
 #
 # Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
 
+# NOTE: Meson is used for Linux builds; meta/targets.toml is the single source of truth across all OSes.
+
 project(
   'ass-tx',
   ['c', 'cpp'],
@@ -26,6 +28,10 @@ if host_machine.system() != 'linux'
 endif
 
 fs = import('fs')
+_manage_py = '../ass/manage.py'
+tx_sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'ass-tx', 'linux', check: true).stdout().strip().split('\n'))
+tx_ui_sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'ass-tx-ui', 'linux', check: true).stdout().strip().split('\n'))
+
 sdl3_dep = dependency('sdl3', required: true)
 if fs.is_dir('../ass-sdk/include')
   sdk_inc_path = '../ass-sdk/include'
@@ -38,7 +44,7 @@ tx_inc = include_directories('meta', sdk_inc_path)
 
 tx_exe = executable(
   'ass-tx',
-  ['src/tx/main.c'],
+  tx_sources,
   include_directories: tx_inc,
   c_args: ['-D_GNU_SOURCE'],
   dependencies: [sdl3_dep],
@@ -48,7 +54,7 @@ tx_exe = executable(
 
 tx_ui_exe = executable(
   'ass-tx-ui',
-  ['src/tx_ui/main.c'],
+  tx_ui_sources,
   include_directories: tx_inc,
   c_args: ['-D_GNU_SOURCE'],
   dependencies: [sdl3_dep],

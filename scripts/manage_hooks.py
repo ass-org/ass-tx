@@ -29,34 +29,19 @@ from manage_lib.builders.build_helpers import (
     find_built_artifact,
     get_project_install_dir,
     install_distro_project,
+    load_targets,
     make_native_project,
 )
 from manage_lib.core.utils import run_cmd
-
-TARGETS = [
-    {
-        "name": "ass-tx",
-        "kind": "exe",
-        "sources": ["src/tx/main.c"],
-        "include_dirs": ["meta", "../ass-sdk/include"],
-        "frameworks": ["SDL3"],
-    },
-    {
-        "name": "ass-tx-ui",
-        "kind": "exe",
-        "sources": ["src/tx_ui/main.c"],
-        "include_dirs": ["meta", "../ass-sdk/include"],
-        "frameworks": ["SDL3"],
-    },
-]
-
 
 def do_doctor(context, proj, proj_dir: Path) -> None:
     doctor_native_project(context, proj)
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
-    configure_native_project(context, proj, proj_dir, TARGETS, target_enricher=prepare_ass_targets)
+    plat = context.host.sys_platform
+    targets = load_targets(proj_dir, plat) if plat in ("darwin", "win32") else []
+    configure_native_project(context, proj, proj_dir, targets, target_enricher=prepare_ass_targets)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:

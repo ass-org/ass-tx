@@ -19,7 +19,7 @@
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <string.h>
-#include "ass_sdk.h"
+#include "ass/ass_sdk.h"
 #include "version.h"
 
 typedef unsigned (*av_version_fn)(void);

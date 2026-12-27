@@ -1,0 +1,20 @@
+# Shared declarative build targets for ass-tx (minimal build-system demonstrator).
+# Consumed by meson.build (Linux) and scripts/manage_hooks.py (macOS / Windows) via load_targets().
+
+[common]
+include_dirs = [
+    "meta",
+    "../ass-sdk/include",
+]
+
+[targets.ass-tx]
+name = "ass-tx"
+kind = "exe"
+sources = ["src/tx/main.c"]
+frameworks = ["SDL3"]
+
+[targets.ass-tx-ui]
+name = "ass-tx-ui"
+kind = "exe"
+sources = ["src/tx_ui/main.c"]
+frameworks = ["SDL3"]

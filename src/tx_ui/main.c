@@ -31,7 +31,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--version") == 0) {
-            printf("ass-tx-ui %s (sdk api %d)\n", ASS_VERSION_STRING, ASS_SDK_API_VERSION);
+            printf("ass-tx-ui %s (sdk abi %u)\n", ASS_VERSION_STRING, ASS_SDK_ABI_VERSION);
             return SDL_APP_SUCCESS;
         }
         if (strcmp(argv[i], "--without-gpu") == 0) {

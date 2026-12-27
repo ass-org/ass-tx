@@ -1,13 +1,12 @@
 /build-lin/
-/build-mac/build/
+/build-mac/
 /build-steamrt4/
-/build-win/bin/
-/build-win/obj/
-/build-win/.vs/
+/build-win/
+/docs/api/
 /downloads/
 /external/
 /meta/version.h
 /VERSION
-__pycache__
+__pycache__/
 *.swp
 *~

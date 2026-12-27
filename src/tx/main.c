@@ -98,7 +98,7 @@ int main(int argc, char* argv[])
 {
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--version") == 0) {
-            printf("ass-tx %s (sdk api %d)\n", ASS_VERSION_STRING, ASS_SDK_API_VERSION);
+            printf("ass-tx %s (sdk abi %u)\n", ASS_VERSION_STRING, ASS_SDK_ABI_VERSION);
             return 0;
         }
         if (strcmp(argv[i], "--self-test") == 0) {
